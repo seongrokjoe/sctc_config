@@ -1,0 +1,11 @@
+# Function 샘플 - Function_Sample.csv (UTF-8 BOM 없음, LF, 마지막 줄바꿈 없음, 빈 줄 1개)
+FunctionID,FunctionName,ModuleType,InputCount,OutputCount,Priority,IsSimulation
+F10,ReadEncoder,IO,2,0,NORMAL,FALSE
+F2,HomeAxis,Motion,1,1,HIGH,FALSE
+F100,SaveRecipe,Core,1,0,LOW,TRUE
+F1,InitializeSystem,Core,0,1,HIGH,FALSE
+
+# F3은 사용 중지: F3,LegacyMove,Motion,1,1,LOW,FALSE
+F21,OpenValve,IO,1,1,NORMAL,TRUE
+f20,closeValve,IO,1,1,NORMAL,TRUE
+F003,CheckInterlock,Safety,4,1,HIGH,FALSE

@@ -1,0 +1,2 @@
+﻿# Keep the sample bytes (encoding, BOM, line endings) exactly as written.
+*.csv -text

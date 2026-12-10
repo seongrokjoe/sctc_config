@@ -1,0 +1,13 @@
+﻿# SCTC 알람 샘플 - Alarm_Sample.csv (UTF-8 BOM, CRLF)
+# 정렬하면 '#' 주석은 맨 위, 헤더는 그 다음, 나머지 행은 AlarmID 숫자 크기 순서가 됩니다.
+AlarmID,AlarmName,Level,Module,Unit,Type,Description,StopMode_Run,StopMode_Setup,StopMode_Default
+1001,DoorOpen,WARNING,EFEM,Door,Interlock,EFEM 도어 열림 감지,DisplayOnly:1,DisplayOnly:1,DisplayOnly:1
+25,VacuumLow,ERROR,PM1,Chuck,Process,척 진공 압력 낮음, 설정값 확인,CycleStop,CycleStop,CycleStop
+3,EmergencyStop,CRITICAL,System,EMO,Safety,비상 정지 버튼 눌림,AbortAll,AbortAll,AbortAll
+# --- 200번대: 반송 계열 ---
+210,RobotTimeout,ERROR,TM,Robot,Motion,로봇 동작 시간 초과,CycleStop,DisplayOnly:1,CycleStop
+100,TempHigh,WARNING,PM2,Heater,Process,히터 온도 상한 초과,DisplayOnly:1,DisplayOnly:1,DisplayOnly:1
+7,AirPressureLow,ERROR,System,CDA,Utility,CDA 공급 압력 낮음,CycleStop,CycleStop,CycleStop
+1000,LoadPortMapping,WARNING,EFEM,LoadPort1,Sequence,웨이퍼 맵핑 불일치,DisplayOnly:1,DisplayOnly:1,DisplayOnly:1
+2,PowerFail,CRITICAL,System,UPS,Utility,주 전원 차단,AbortAll,AbortAll,AbortAll
+205,AlignerFail,ERROR,EFEM,Aligner,Motion,얼라이너 노치 검출 실패,CycleStop,DisplayOnly:1,CycleStop

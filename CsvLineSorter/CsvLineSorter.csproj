@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- For opening and debugging in Visual Studio. build.bat does not use this file. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <!-- build.bat uses the C# 5 compiler that ships with Windows; keep the code within C# 5. -->
+    <LangVersion>5</LangVersion>
+    <RootNamespace>CsvLineSorter</RootNamespace>
+    <AssemblyName>CsvLineSorter</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,9 @@
+# 드라이버 샘플 - Driver_Sample.csv (ANSI/CP949, CRLF: 엑셀에서 CSV로 저장한 파일과 같은 인코딩)
+Name,FileName,NeedLoad,Type,Port,Baud,Comment,Arg1,Arg2,Arg3,Arg4,Arg5
+LoadPort10,LP_Driver.dll,TRUE,Serial,COM10,9600,10번 로드포트,1,0,0,0,0
+Robot,RB_Driver.dll,TRUE,Ethernet,192.168.0.20,0,반송 로봇,0,0,0,0,0
+LoadPort2,LP_Driver.dll,TRUE,Serial,COM2,9600,2번 로드포트,1,0,0,0,0
+#LoadPort3,LP_Driver.dll,FALSE,Serial,COM3,9600,3번 로드포트(사용 안 함),1,0,0,0,0
+Aligner,AL_Driver.dll,TRUE,Serial,COM5,19200,얼라이너,0,0,0,0,0
+LoadPort1,LP_Driver.dll,TRUE,Serial,COM1,9600,1번 로드포트,1,0,0,0,0
+IOBoard,IO_Driver.dll,FALSE,PCI,0,0,디지털 입출력 보드,16,16,0,0,0
