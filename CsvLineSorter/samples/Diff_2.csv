@@ -1,0 +1,11 @@
+# Diff 샘플 2번 - Diff_2.csv (UTF-8, LF). 1번과 행 순서가 다르고 일부 값이 다릅니다.
+AlarmID,Module,Unit,Level,Description,StopMode_Run,StopMode_Setup,StopMode_Default
+7,System,CDA,ERROR,CDA 공급 압력 낮음,CycleStop,CycleStop,CycleStop
+210,TM,Robot,WARNING,로봇 동작 시간 초과,DisplayOnly:1,DisplayOnly:1,CycleStop
+2,System,UPS,CRITICAL,주 전원 차단,AbortAll,AbortAll,AbortAll
+3,System,EMO,CRITICAL,비상 정지 버튼 눌림,AbortAll,AbortAll,AbortAll
+88,EFEM,Aligner2,ERROR,얼라이너 노치 검출 실패,CycleStop,DisplayOnly:1,CycleStop
+1001,EFEM,Door,WARNING,EFEM 도어 열림 감지,DisplayOnly:1,DisplayOnly:1,DisplayOnly:1
+# 94023은 1번 파일과 줄 위치가 다르고 Description, StopMode_Setup 값이 다릅니다.
+1200,EFEM,LoadPort1,WARNING,웨이퍼 맵핑 불일치,DisplayOnly:1,DisplayOnly:1,DisplayOnly:1
+94023,PM1,Chuck,ERROR,"척 진공 압력 낮음, 설정값 확인",CycleStop,DisplayOnly:1,CycleStop

@@ -1,0 +1,10 @@
+﻿# Diff 샘플 1번 - Diff_1.csv (UTF-8 BOM, CRLF). Diff_2.csv와 함께 목록에 넣고 [Diff]를 누르세요.
+# 기준 컬럼 1: AlarmID가 같은 행끼리 비교 / 기준 컬럼 1,3: AlarmID와 Unit이 모두 같은 행끼리 비교
+AlarmID,Module,Unit,Level,Description,StopMode_Run,StopMode_Setup,StopMode_Default
+1001,EFEM,Door,WARNING,EFEM 도어 열림 감지,DisplayOnly:1,DisplayOnly:1,DisplayOnly:1
+94023,PM1,Chuck,ERROR,척 진공 압력 낮음,CycleStop,CycleStop,CycleStop
+3,System,EMO,CRITICAL,비상 정지 버튼 눌림,AbortAll,AbortAll,AbortAll
+210,TM,Robot,ERROR,로봇 동작 시간 초과,CycleStop,DisplayOnly:1,CycleStop
+7,System,CDA,ERROR,CDA 공급 압력 낮음,CycleStop,CycleStop,CycleStop
+500,PM2,Heater,WARNING,히터 온도 상한 초과,DisplayOnly:1,DisplayOnly:1,DisplayOnly:1
+88,EFEM,Aligner,ERROR,얼라이너 노치 검출 실패,CycleStop,DisplayOnly:1,CycleStop
