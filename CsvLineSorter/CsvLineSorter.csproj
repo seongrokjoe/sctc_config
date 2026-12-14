@@ -10,6 +10,8 @@
     <AssemblyName>CsvLineSorter</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- src\AssemblyInfo.cs holds the version attributes so build.bat gets them too. -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
 
   <ItemGroup>
