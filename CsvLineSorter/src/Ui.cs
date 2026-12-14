@@ -19,6 +19,24 @@ namespace CsvLineSorter
             return bar;
         }
 
+        /// <summary>One row of controls docked at the top; the control at <paramref name="stretch"/> takes the spare width.</summary>
+        public static TableLayoutPanel CreateStretchRow(int stretch, params Control[] controls)
+        {
+            TableLayoutPanel row = new TableLayoutPanel();
+            row.Dock = DockStyle.Top;
+            row.AutoSize = true;
+            row.ColumnCount = controls.Length;
+            row.RowCount = 1;
+            row.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            for (int i = 0; i < controls.Length; i++)
+            {
+                row.ColumnStyles.Add(i == stretch ? new ColumnStyle(SizeType.Percent, 100F) : new ColumnStyle(SizeType.AutoSize));
+                row.Controls.Add(controls[i], i, 0);
+            }
+
+            return row;
+        }
+
         /// <summary>Adds a control that is shorter than the buttons, centered vertically in the row.</summary>
         public static void AddInline(FlowLayoutPanel bar, Control control, int leftMargin)
         {

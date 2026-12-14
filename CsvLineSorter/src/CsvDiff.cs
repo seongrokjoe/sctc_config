@@ -81,14 +81,33 @@ namespace CsvLineSorter
         }
     }
 
+    /// <summary>One block of the Diff: its title row and its rows, in no particular order.</summary>
+    internal sealed class DiffSection
+    {
+        public DiffSection(string title, IEnumerable<DiffRow> rows)
+        {
+            Title = new DiffRow(DiffRowKind.Section, title, null, null, null);
+            Rows = rows.ToList();
+        }
+
+        public DiffRow Title { get; private set; }
+
+        public List<DiffRow> Rows { get; private set; }
+    }
+
     internal sealed class DiffResult
     {
         public DiffResult()
         {
             Rows = new List<DiffRow>();
+            Sections = new List<DiffSection>();
         }
 
+        /// <summary>Every section title followed by its rows, in the order they are shown.</summary>
         public List<DiffRow> Rows { get; private set; }
+
+        /// <summary>Rows in both files, rows only in file 1, rows only in file 2.</summary>
+        public List<DiffSection> Sections { get; private set; }
 
         /// <summary>Header fields of each file, or null when the files are compared without a header.</summary>
         public string[] Header1 { get; set; }
@@ -206,9 +225,7 @@ namespace CsvLineSorter
             List<CsvRecord> only2 = waiting.Values.SelectMany(queue => queue).ToList();
 
             List<DiffRow> pairRows = new List<DiffRow>();
-            foreach (KeyValuePair<CsvRecord, CsvRecord> pair in pairs
-                .OrderBy(p => FieldAt(p.Key.Fields, 0), NaturalStringComparer.Instance)
-                .ThenBy(p => p.Key.LineNumber))
+            foreach (KeyValuePair<CsvRecord, CsvRecord> pair in pairs)
             {
                 AddPair(result, pairRows, pair.Key, pair.Value);
             }
@@ -216,14 +233,36 @@ namespace CsvLineSorter
             result.Only1Count = only1.Count;
             result.Only2Count = only2.Count;
 
-            result.Rows.Add(Section("양쪽 파일에 모두 있는 행 " + pairs.Count + "개 (같음 " + result.SameCount
-                + ", 다름 " + result.ChangedCount + ")"));
-            result.Rows.AddRange(pairRows);
-            result.Rows.Add(Section("1번 파일에만 있는 행 " + only1.Count + "개"));
-            result.Rows.AddRange(SortByFirstColumn(only1).Select(r => new DiffRow(DiffRowKind.Only1, null, r, null, null)));
-            result.Rows.Add(Section("2번 파일에만 있는 행 " + only2.Count + "개"));
-            result.Rows.AddRange(SortByFirstColumn(only2).Select(r => new DiffRow(DiffRowKind.Only2, null, null, r, null)));
+            result.Sections.Add(new DiffSection("양쪽 파일에 모두 있는 행 " + pairs.Count + "개 (같음 " + result.SameCount
+                + ", 다름 " + result.ChangedCount + ")", pairRows));
+            result.Sections.Add(new DiffSection("1번 파일에만 있는 행 " + only1.Count + "개",
+                only1.Select(r => new DiffRow(DiffRowKind.Only1, null, r, null, null))));
+            result.Sections.Add(new DiffSection("2번 파일에만 있는 행 " + only2.Count + "개",
+                only2.Select(r => new DiffRow(DiffRowKind.Only2, null, null, r, null))));
+            SortRows(result, 1, 0, false);
             return result;
+        }
+
+        /// <summary>
+        /// Rebuilds <see cref="DiffResult.Rows"/>: every section stays in its place and only the rows inside it are
+        /// ordered, by one column of file 1 or 2 (numbers by size, as in the Sort tab). A row the chosen file does not
+        /// have is ordered by the other file's value. Equal values keep the order of their line numbers.
+        /// </summary>
+        public static void SortRows(DiffResult result, int side, int column, bool descending)
+        {
+            int other = side == 1 ? 2 : 1;
+            Func<DiffRow, string> value = row => FieldAt(row.ValuesOf(side) ?? row.ValuesOf(other), column);
+            Func<DiffRow, int> line = row => row.ValuesOf(side) != null ? row.LineOf(side) : row.LineOf(other);
+
+            result.Rows.Clear();
+            foreach (DiffSection section in result.Sections)
+            {
+                IOrderedEnumerable<DiffRow> ordered = descending
+                    ? section.Rows.OrderByDescending(value, NaturalStringComparer.Instance)
+                    : section.Rows.OrderBy(value, NaturalStringComparer.Instance);
+                result.Rows.Add(section.Title);
+                result.Rows.AddRange(ordered.ThenBy(line));
+            }
         }
 
         private static void AddPair(DiffResult result, List<DiffRow> rows, CsvRecord record1, CsvRecord record2)
@@ -277,13 +316,6 @@ namespace CsvLineSorter
             return records;
         }
 
-        private static IEnumerable<CsvRecord> SortByFirstColumn(IEnumerable<CsvRecord> records)
-        {
-            return records
-                .OrderBy(record => FieldAt(record.Fields, 0), NaturalStringComparer.Instance)
-                .ThenBy(record => record.LineNumber);
-        }
-
         private static int CountColumns(List<CsvRecord> records, string[] header)
         {
             int count = header == null ? 0 : header.Length;
@@ -298,11 +330,6 @@ namespace CsvLineSorter
         private static string FieldAt(string[] fields, int column)
         {
             return column < fields.Length ? fields[column] : string.Empty;
-        }
-
-        private static DiffRow Section(string title)
-        {
-            return new DiffRow(DiffRowKind.Section, title, null, null, null);
         }
     }
 
